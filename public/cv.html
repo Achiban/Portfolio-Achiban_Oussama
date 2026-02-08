@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Oussama Achiban</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #10b981;
+            padding-bottom: 20px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+        
+        header p.title {
+            font-size: 1.3em;
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.95em;
+            flex-wrap: wrap;
+        }
+        
+        .contact-info span {
+            display: inline-block;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            font-size: 1.5em;
+            color: #10b981;
+            border-bottom: 2px solid #10b981;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .entry {
+            margin-bottom: 18px;
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+        
+        .entry-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #1f2937;
+        }
+        
+        .entry-date {
+            color: #10b981;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        .entry-subtitle {
+            color: #4b5563;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+        
+        .entry-description {
+            color: #555;
+            margin-top: 5px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .skill-category {
+            background: #f9fafb;
+            padding: 12px;
+            border-left: 3px solid #10b981;
+        }
+        
+        .skill-category h4 {
+            color: #10b981;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .skill-category p {
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .tag {
+            background: #10b981;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        
+        .certificates-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .cert-item {
+            font-size: 0.9em;
+            padding: 8px;
+            background: #f9fafb;
+            border-left: 2px solid #10b981;
+        }
+        
+        .profile {
+            background: #f3f4f6;
+            padding: 15px;
+            border-left: 4px solid #10b981;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                padding: 20px;
+                max-width: 100%;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .certificates-list {
+                grid-template-columns: 1fr;
+            }
+            .entry-header {
+                flex-direction: column;
+            }
+            .entry-date {
+                display: block;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Oussama Achiban</h1>
+            <p class="title">Master 1 - Ingénieur Systèmes d'Information</p>
+            <div class="contact-info">
+                <span>📍 Marrakech, Maroc</span>
+                <span>📱 +212 601 369 950</span>
+                <span>📧 o.achiban5855@uca.ac.ma</span>
+                <span>🔗 github.com/oussama-achiban</span>
+            </div>
+        </header>
+
+        <!-- Profil -->
+        <div class="section">
+            <h2>Profil</h2>
+            <div class="profile">
+                Étudiant en Master 1 – Ingénierie des Systèmes d'Information (ISI), passionné par les technologies de l'information et l'innovation numérique. Je cherche à développer continuellement mes compétences afin d'élargir mes perspectives professionnelles. Doté d'une solide base en programmation et d'une grande capacité d'apprentissage, je suis toujours prêt à relever de nouveaux défis technologiques.
+            </div>
+        </div>
+
+        <!-- Formation -->
+        <div class="section">
+            <h2>Formation</h2>
+            
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Master 1 - Ingénieur Systèmes d'Information</div>
+                    <div class="entry-date">2024–2025</div>
+                </div>
+                <div class="entry-subtitle">Faculté des Sciences Semlalia, Marrakech</div>
+                <div class="entry-description">Spécialisation: Mathématiques et Informatique</div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Licence Science Mathématique et Informatique</div>
+                    <div class="entry-date">2024–2025</div>
+                </div>
+                <div class="entry-subtitle">Faculté des Sciences Semlalia, Marrakech</div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">DEUG Science Mathématique et Informatique</div>
+                    <div class="entry-date">2023–2024</div>
+                </div>
+                <div class="entry-subtitle">Faculté des Sciences Semlalia, Marrakech</div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">BAC Science Mathématique B</div>
+                    <div class="entry-date">2021</div>
+                </div>
+                <div class="entry-subtitle">Lycée Hassan 2, Marrakech</div>
+            </div>
+        </div>
+
+        <!-- Compétences -->
+        <div class="section">
+            <h2>Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Programmation</h4>
+                    <p>Java, Python, C++, JavaScript, PHP, C, SQL</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Développement Web</h4>
+                    <p>HTML/CSS, JavaScript, PHP, Responsive Design, Next.js, React</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Data Science & ML</h4>
+                    <p>Machine Learning, Analyse de données, Statistique, PyTorch, Pandas, NumPy</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Concepts Informatiques</h4>
+                    <p>POO, Structures de données, Algorithmes, UML, Merise</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Langues</h4>
+                    <p>🇸🇦 Arabe (Excellent) | 🇫🇷 Français (Intermédiaire) | 🇬🇧 Anglais (Notions)</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Outils & Plateformes</h4>
+                    <p>Git, GitHub, Netlify, VS Code, MySQL, Firebase</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projets -->
+        <div class="section">
+            <h2>Projets Professionnels</h2>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">ChronoDiag (MonProjetFinEtud)</div>
+                    <div class="entry-date">2024–2025</div>
+                </div>
+                <div class="entry-subtitle">Projet de Fin d'Études | Application Web</div>
+                <div class="entry-description">
+                    Développement d'une application web complète de gestion du diagnostic médical avec architecture frontend/backend.
+                </div>
+                <div class="tags">
+                    <span class="tag">PHP</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">HTML/CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Système de Gestion Mozeria</div>
+                    <div class="entry-date">2024–Présent</div>
+                </div>
+                <div class="entry-subtitle">Application Desktop | En développement</div>
+                <div class="entry-description">
+                    Application desktop Python pour la gestion complète d'un restaurant avec interface graphique (Tkinter) et base de données intégrée.
+                </div>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Tkinter</span>
+                    <span class="tag">Base de données</span>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Course Summary and Exercises ML</div>
+                    <div class="entry-date">2026</div>
+                </div>
+                <div class="entry-subtitle">Matériel Éducatif | Actif</div>
+                <div class="entry-description">
+                    Compilation de résumés et exercices pratiques sur les concepts du Machine Learning et apprentissage automatique avec Python.
+                </div>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Data Science</span>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Portfolio Personnel</div>
+                    <div class="entry-date">2024</div>
+                </div>
+                <div class="entry-subtitle">Portfolio | Web</div>
+                <div class="entry-description">
+                    Site web personnel pour la présentation des compétences et projets avec design moderne et animations.
+                </div>
+                <div class="tags">
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Next.js</span>
+                    <span class="tag">Tailwind CSS</span>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="entry-title">Système de Gestion d'Étudiants</div>
+                    <div class="entry-date">2023–2024</div>
+                </div>
+                <div class="entry-subtitle">Application Console | Terminé</div>
+                <div class="entry-description">
+                    Application console en C pour la gestion complète des données étudiants avec structures de données optimisées et gestion fichiers.
+                </div>
+                <div class="tags">
+                    <span class="tag">C</span>
+                    <span class="tag">Structures de données</span>
+                    <span class="tag">Makefile</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section">
+            <h2>Certifications DataCamp</h2>
+            <div class="certificates-list">
+                <div class="cert-item">✓ Introduction to Python</div>
+                <div class="cert-item">✓ Intermediate Python</div>
+                <div class="cert-item">✓ Intermediate Python for Developers</div>
+                <div class="cert-item">✓ Python Toolbox</div>
+                <div class="cert-item">✓ Cleaning Data in Python</div>
+                <div class="cert-item">✓ Introduction to Data Science in Python</div>
+                <div class="cert-item">✓ Linear Classifiers in Python</div>
+                <div class="cert-item">✓ Unsupervised Learning in Python</div>
+                <div class="cert-item">✓ Introduction to Deep Learning with PyTorch</div>
+                <div class="cert-item">✓ Intermediate Deep Learning with PyTorch</div>
+                <div class="cert-item">✓ Ensemble Methods in Python</div>
+                <div class="cert-item">✓ Intermediate Java</div>
+            </div>
+        </div>
+
+        <!-- Centres d'Intérêt -->
+        <div class="section">
+            <h2>Centres d'Intérêt</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Technologie</h4>
+                    <p>Intelligence Artificielle, Data Science, Développement Web, Cloud</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Apprentissage</h4>
+                    <p>Amélioration continue, cours en ligne, projets pratiques, innovation</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Collaboration</h4>
+                    <p>Travail en équipe, partage de connaissances, open source, mentoring</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Défis</h4>
+                    <p>Résolution de problèmes complexes, optimisation, architecture logicielle</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Permettre l'impression/téléchargement en PDF
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
