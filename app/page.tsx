@@ -384,7 +384,7 @@ export default function Portfolio() {
                 </Button>
                 <Button asChild variant="outline" className={outlineButtonClass}>
                   <a
-                    href="https://github.com/oussama-achiban"
+                    href="https://github.com/Achiban"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2"
