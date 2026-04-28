@@ -30,6 +30,8 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("about")
   const [formData, setFormData] = useState({ name: "", email: "", message: "" })
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [showAllCertificates, setShowAllCertificates] = useState(false)
+  const [showAllProjects, setShowAllProjects] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,9 +80,9 @@ export default function Portfolio() {
   }
 
   const skills = {
-    programming: ["Java", "Python", "C++", "JavaScript", "PHP", "C", "SQL"],
+    programming: ["Java", "Spring Boot", "Python", "C++", "JavaScript", "PHP", "C", "SQL", "JUnit"],
     web: ["HTML/CSS", "JavaScript", "PHP", "Responsive Design"],
-    concepts: ["POO", "Structures de données", "Algorithmes", "UML", "Merise"],
+    concepts: ["POO", "Structures de données", "Algorithmes", "UML", "Merise", "Méthode Agile Scrum", "Testing"],
     ml: ["Machine Learning", "Analyse de données", "Statistique", "Data Science"],
   }
 
@@ -170,6 +172,13 @@ export default function Portfolio() {
     icon: "java",
     pdfUrl: "/Certificates_pdf/Intermediate Java.pdf",
   },
+  {
+    title: "Research Methodologies",
+    issuer: "Coursera",
+    date: "",
+    icon: "chart",
+    pdfUrl: "/Certificates_pdf/Coursera Research Methodologies.pdf",
+  },
 ];
 
 
@@ -208,31 +217,13 @@ export default function Portfolio() {
       status: "Terminé",
     },
     {
-      title: "Course Summary and Exercises ML",
-      period: "2026-01-25",
-      description: "Résumés et exercices pratiques sur les concepts du Machine Learning et apprentissage automatique",
+      title: "Machine Learning Projet",
+      period: "2026",
+      description: "Projet orienté machine learning avec implémentation et expérimentation autour de modèles d'apprentissage automatique.",
       technologies: ["Python", "Machine Learning"],
-      github: "https://github.com/oussama-achiban/course-summary-and-exercises_ML",
-      type: "Educational Material",
+      github: "https://github.com/oussama-achiban/machine-lerning-projet",
+      type: "Machine Learning",
       status: "Actif",
-    },
-    {
-      title: "Mon Profile",
-      period: "2025-07-04",
-      description: "Portfolio personnel - Site web de présentation des compétences et projets",
-      technologies: ["TypeScript", "Web"],
-      github: "https://github.com/oussama-achiban/mon-profile",
-      type: "Portfolio",
-      status: "Terminé",
-    },
-    {
-      title: "Manipulation des Pointeurs",
-      period: "2025-07-04",
-      description: "Exercices et exemples pratiques sur la manipulation des pointeurs en langage C",
-      technologies: ["C"],
-      github: "https://github.com/oussama-achiban/manipulation-des-poiteurs",
-      type: "Exercices Pratiques",
-      status: "Terminé",
     },
     {
       title: "Projet Gestion Étudiants",
@@ -252,42 +243,47 @@ export default function Portfolio() {
       type: "Web Design",
       status: "Terminé",
     },
-    {
-      title: "TP Programmation C",
-      period: "2025-07-04",
-      description: "Travaux pratiques et exercices de programmation en langage C couvrant les concepts fondamentaux",
-      technologies: ["C"],
-      github: "https://github.com/oussama-achiban/TP-programmation-c",
-      type: "Travaux Pratiques",
-      status: "Terminé",
-    },
-    {
-      title: "PHP TP1",
-      period: "2025-02-10",
-      description: "Premier travail pratique en PHP - Introduction au développement web côté serveur",
-      technologies: ["HTML", "PHP"],
-      github: "https://github.com/oussama-achiban/php_TP1",
-      type: "Travaux Pratiques",
-      status: "Terminé",
-    },
   ]
 
+  const surfaceCardClass = "border-emerald-500/30 bg-slate-900/72 backdrop-blur-sm shadow-lg shadow-black/20"
+  const hoverCardClass =
+    "transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl hover:shadow-emerald-950/35"
+  const primaryButtonClass =
+    "bg-emerald-500 text-black shadow-md shadow-emerald-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/30"
+  const outlineButtonClass =
+    "border-emerald-400 text-emerald-300 bg-slate-950/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-950/70 hover:text-emerald-200 hover:shadow-lg hover:shadow-emerald-500/15"
+  const visibleCertificates = showAllCertificates ? certificates : certificates.slice(0, 4)
+  const visibleProjects = showAllProjects ? projects : projects.slice(0, 3)
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+    <div
+      className="min-h-screen bg-cover bg-center bg-fixed bg-no-repeat"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(2, 6, 23, 0.72), rgba(6, 78, 59, 0.58)), url('/1.webp')",
+      }}
+    >
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-slate-900/90 backdrop-blur-sm border-b border-emerald-700 z-50">
+      <nav className="fixed top-0 w-full bg-slate-900/85 backdrop-blur-[2px] border-b border-emerald-700 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <img src="/image.png" alt="Logo" className="h-10 w-10 object-contain rounded" />
+            <button
+              onClick={() => scrollToSection("about")}
+              className="rounded-lg border border-emerald-500/60 bg-slate-950/50 px-4 py-2 text-sm font-semibold tracking-wide text-emerald-300 shadow-md shadow-emerald-900/25 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-200 hover:shadow-lg hover:shadow-emerald-500/20"
+            >
+              ProtFolio_OA
+            </button>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-8">
+            <div className="hidden md:flex items-center gap-2 rounded-full border border-emerald-500/20 bg-slate-950/30 px-3 py-2 backdrop-blur-sm">
               {["about", "education", "skills", "certificates", "projects", "contact"].map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
-                  className={`capitalize transition-colors ${
-                    activeSection === section ? "text-emerald-400 font-medium" : "text-gray-400 hover:text-emerald-400"
+                  className={`rounded-full px-3 py-1.5 text-sm capitalize transition-all duration-300 ${
+                    activeSection === section
+                      ? "bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-950/30"
+                      : "text-gray-400 hover:bg-slate-800/70 hover:text-emerald-300"
                   }`}
                 >
                   {section === "about"
@@ -311,12 +307,12 @@ export default function Portfolio() {
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
-            <div className="md:hidden py-4 border-t border-emerald-700">
+            <div className="md:hidden py-4 border-t border-emerald-700 rounded-b-2xl bg-slate-950/55 backdrop-blur-sm">
               {["about", "education", "skills", "certificates", "projects", "contact"].map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
-                  className="block w-full text-left py-2 text-gray-400 hover:text-emerald-400 capitalize"
+                  className="block w-full rounded-lg px-3 py-2 text-left text-gray-400 capitalize transition-all duration-300 hover:bg-slate-800/70 hover:text-emerald-300"
                 >
                   {section === "about"
                     ? "À propos"
@@ -348,7 +344,7 @@ export default function Portfolio() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-2xl opacity-20 blur-xl -z-10"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-2xl opacity-20 blur-md -z-10"></div>
               </div>
             </div>
 
@@ -368,25 +364,25 @@ export default function Portfolio() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Button className="bg-emerald-500 hover:bg-emerald-600 text-black">
+                <Button asChild className={primaryButtonClass}>
                   <a href="/profile.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                     <Download size={16} />
                     Télécharger CV
                   </a>
                 </Button>
-                <Button className="bg-emerald-500 hover:bg-emerald-600 text-black">
+                <Button asChild className={primaryButtonClass}>
                   <a href="mailto:o.achiban5855@uca.ac.ma" className="flex items-center gap-2">
                     <Mail size={16} />
                     Email
                   </a>
                 </Button>
-                <Button className="bg-emerald-500 hover:bg-emerald-600 text-black">
+                <Button asChild className={primaryButtonClass}>
                   <a href="tel:+212601369950" className="flex items-center gap-2">
                     <Phone size={16} />
                     Téléphone
                   </a>
                 </Button>
-                <Button variant="outline" className="border-emerald-400 text-emerald-400 hover:bg-emerald-950 bg-transparent">
+                <Button asChild variant="outline" className={outlineButtonClass}>
                   <a
                     href="https://github.com/oussama-achiban"
                     target="_blank"
@@ -397,7 +393,7 @@ export default function Portfolio() {
                     GitHub
                   </a>
                 </Button>
-                <Button variant="outline" className="border-emerald-400 text-emerald-400 hover:bg-emerald-950 bg-transparent">
+                <Button asChild variant="outline" className={outlineButtonClass}>
                   <a
                     href="https://www.linkedin.com/in/oussama-achiban-a100772a3"
                     target="_blank"
@@ -412,7 +408,7 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <Card className="bg-slate-800 border-emerald-700 mt-12">
+          <Card className={`${surfaceCardClass} mt-12`}>
             <CardContent className="p-8">
               <p className="text-lg text-gray-300 leading-relaxed">
                 Étudiant en Master 1 – Ingénierie des Systèmes d'Information (ISI), passionné par les technologies de l'information et l'innovation numérique. Je cherche à développer continuellement mes compétences afin d'élargir mes perspectives professionnelles. Doté d'une solide base en programmation et d'une grande capacité d'apprentissage, je suis toujours prêt à relever de nouveaux défis technologiques.
@@ -427,7 +423,7 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-emerald-400 mb-12">Formation</h2>
           <div className="space-y-6">
-            <Card className="bg-slate-700 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center justify-between">
                   <span>Master 1 - Ingénieur Systèmes d'Information</span>
@@ -436,7 +432,7 @@ export default function Portfolio() {
                 <CardDescription className="text-gray-300">Faculté des Sciences Semlalia • 2025-2026</CardDescription>
               </CardHeader>
             </Card>
-            <Card className="bg-slate-700 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center justify-between">
                   <span>Licence Science Mathématique et Informatique</span>
@@ -445,7 +441,7 @@ export default function Portfolio() {
                 <CardDescription className="text-gray-300">Faculté des Sciences Semlalia</CardDescription>
               </CardHeader>
             </Card>
-            <Card className="bg-slate-700 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center justify-between">
                   <span>DEUG Science Mathématique et Informatique</span>
@@ -454,7 +450,7 @@ export default function Portfolio() {
                 <CardDescription className="text-gray-300">Faculté des Sciences Semlalia</CardDescription>
               </CardHeader>
             </Card>
-            <Card className="bg-slate-700 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center justify-between">
                   <span>BAC Science Mathématique B</span>
@@ -472,7 +468,7 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-emerald-400 mb-12">Compétences</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-slate-800 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center gap-2">
                   <Code size={20} />
@@ -489,7 +485,7 @@ export default function Portfolio() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-slate-800 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center gap-2">
                   <Globe size={20} />
@@ -506,7 +502,7 @@ export default function Portfolio() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-slate-800 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300 flex items-center gap-2">
                   <Database size={20} />
@@ -523,7 +519,7 @@ export default function Portfolio() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-slate-800 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300">Langues</CardTitle>
               </CardHeader>
@@ -552,8 +548,11 @@ export default function Portfolio() {
             <h2 className="text-3xl md:text-4xl font-bold text-center text-emerald-400 mb-2">Certificats & Distinctions</h2>
               <p className="text-center text-sm text-gray-300 mb-8">Affiché depuis le dossier public/Certificates_pdf</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {certificates.map((cert, index) => (
-              <Card key={index} className="bg-slate-700 border-emerald-600 hover:border-emerald-400 transition-all hover:shadow-lg hover:shadow-emerald-900/50 flex flex-col">
+            {visibleCertificates.map((cert, index) => (
+              <Card
+                key={index}
+                className={`flex flex-col ${surfaceCardClass} ${hoverCardClass}`}
+              >
                 <CardContent className="p-6 flex flex-col h-full">
                   <div className="text-4xl mb-4 text-emerald-400 text-center font-semibold">
                     {cert.icon === "python" && "🐍"}
@@ -569,21 +568,35 @@ export default function Portfolio() {
                   <h3 className="font-semibold text-emerald-300 mb-2 flex-grow">
                     {formatTitleFromFilename(cert.pdfUrl.split("/").pop() || cert.title)}
                   </h3>
-                  <p className="text-sm text-gray-400 mb-1">{cert.date}</p>
+                  {cert.date ? <p className="text-sm text-gray-400 mb-1">{cert.date}</p> : null}
                   <p className="text-xs text-gray-500 mb-4">{cert.issuer}</p>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    asChild
                     size="sm"
-                    className="border-emerald-400 text-emerald-400 hover:bg-emerald-900 w-full bg-transparent"
-                    onClick={() => window.open(cert.pdfUrl, "_blank")}
+                    className={`mt-auto w-full ${primaryButtonClass}`}
                   >
-                    <FileText size={14} className="mr-1" />
-                    Voir le certificat
+                    <a href={cert.pdfUrl} target="_blank" rel="noopener noreferrer">
+                      <FileText size={14} />
+                      Accéder au certificat
+                      <ExternalLink size={14} />
+                    </a>
                   </Button>
                 </CardContent>
               </Card>
             ))}
           </div>
+          {certificates.length > 4 ? (
+            <div className="mt-8 flex justify-center">
+              <Button
+                type="button"
+                variant="outline"
+                className={outlineButtonClass}
+                onClick={() => setShowAllCertificates((prev) => !prev)}
+              >
+                {showAllCertificates ? "Voir moins" : "Voir plus"}
+              </Button>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -592,8 +605,11 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-emerald-400 mb-12">Projets</h2>
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {projects.map((project, index) => (
-              <Card key={index} className="bg-slate-800 border-emerald-600 h-full">
+            {visibleProjects.map((project, index) => (
+              <Card
+                key={index}
+                className={`h-full ${surfaceCardClass} ${hoverCardClass}`}
+              >
                 <CardHeader>
                   <div className="flex justify-between items-start mb-2">
                     <CardTitle className="text-lg text-emerald-300">{project.title}</CardTitle>
@@ -616,7 +632,7 @@ export default function Portfolio() {
                   </div>
                   <div className="mt-auto">
                     <Badge className="mb-3 w-fit bg-emerald-600">{project.status}</Badge>
-                    <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-700">
+                    <Button asChild className={`w-full ${primaryButtonClass}`}>
                       <a
                         href={project.github}
                         target="_blank"
@@ -624,7 +640,7 @@ export default function Portfolio() {
                         className="flex items-center gap-2"
                       >
                         <Github size={16} />
-                        Voir le code
+                        Accéder au projet
                         <ExternalLink size={14} />
                       </a>
                     </Button>
@@ -633,6 +649,18 @@ export default function Portfolio() {
               </Card>
             ))}
           </div>
+          {projects.length > 3 ? (
+            <div className="mt-8 flex justify-center">
+              <Button
+                type="button"
+                variant="outline"
+                className={outlineButtonClass}
+                onClick={() => setShowAllProjects((prev) => !prev)}
+              >
+                {showAllProjects ? "Voir moins" : "Voir plus"}
+              </Button>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -646,7 +674,7 @@ export default function Portfolio() {
           
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Form */}
-            <Card className="bg-slate-700 border-emerald-600">
+            <Card className={surfaceCardClass}>
               <CardHeader>
                 <CardTitle className="text-emerald-300">Formulaire de Contact</CardTitle>
               </CardHeader>
@@ -688,9 +716,9 @@ export default function Portfolio() {
                       className="bg-slate-600 border-slate-500 text-white placeholder-gray-400"
                     />
                   </div>
-                  <Button 
-                    type="submit" 
-                    className="w-full bg-emerald-600 hover:bg-emerald-700"
+                  <Button
+                    type="submit"
+                    className={`w-full ${primaryButtonClass}`}
                   >
                     <Send size={16} className="mr-2" />
                     Envoyer le message
@@ -704,7 +732,7 @@ export default function Portfolio() {
 
             {/* Contact Info */}
             <div className="space-y-4">
-              <Card className="bg-slate-700 border-emerald-600">
+              <Card className={surfaceCardClass}>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <Mail className="w-6 h-6 text-emerald-400 mt-1 flex-shrink-0" />
@@ -718,7 +746,7 @@ export default function Portfolio() {
                 </CardContent>
               </Card>
               
-              <Card className="bg-slate-700 border-emerald-600">
+              <Card className={surfaceCardClass}>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <Phone className="w-6 h-6 text-emerald-400 mt-1 flex-shrink-0" />
@@ -732,16 +760,16 @@ export default function Portfolio() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-slate-700 border-emerald-600">
+              <Card className={surfaceCardClass}>
                 <CardContent className="p-6">
                   <h3 className="font-semibold text-emerald-300 mb-4">Réseaux Sociaux</h3>
                   <div className="flex gap-3">
-                    <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700">
+                    <Button asChild size="sm" className={primaryButtonClass}>
                       <a href="https://github.com/oussama-achiban" target="_blank" rel="noopener noreferrer">
                         <Github size={16} />
                       </a>
                     </Button>
-                    <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700">
+                    <Button asChild size="sm" className={primaryButtonClass}>
                       <a href="https://www.linkedin.com/in/oussama-achiban-a100772a3" target="_blank" rel="noopener noreferrer">
                         <Linkedin size={16} />
                       </a>
